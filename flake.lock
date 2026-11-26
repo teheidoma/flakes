@@ -15,43 +15,7 @@
     },
     "root": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
-        "signoz-src": "signoz-src",
-        "sts2-mod-uploader-src": "sts2-mod-uploader-src"
-      }
-    },
-    "signoz-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1794492337,
-        "narHash": "sha256-DHRivbMR8lPlkFRgrkPGklhlSJNRZ+bNzKfyhgSJbjA=",
-        "owner": "SigNoz",
-        "repo": "signoz-mcp-server",
-        "rev": "8bf026de71a91d395fbf72b4708d8e7fd3fc67de",
-        "type": "github"
-      },
-      "original": {
-        "owner": "SigNoz",
-        "ref": "v0.19.0",
-        "repo": "signoz-mcp-server",
-        "type": "github"
-      }
-    },
-    "sts2-mod-uploader-src": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1782516111,
-        "narHash": "sha256-ROEKhg4jXbDuxzGUCbQs/3e2SBCZBJolsU7Y5FsCU0s=",
-        "owner": "megacrit",
-        "repo": "sts2-mod-uploader",
-        "rev": "4c4db1262cdce6a1c4550a494f2e1088dbeda346",
-        "type": "github"
-      },
-      "original": {
-        "owner": "megacrit",
-        "ref": "v0.2.0",
-        "repo": "sts2-mod-uploader",
-        "type": "github"
+        "nixpkgs": "nixpkgs"
       }
     }
   },

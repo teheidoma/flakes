@@ -36,17 +36,20 @@ nix build .#signoz-mcp-server
 nix build .#sts2-mod-uploader
 ```
 
-## Update dependencies
+## Update packages
 
-Update the pinned flake inputs with:
+Use `nix-update` to update either package to its latest release and refresh its
+source and dependency hashes:
 
 ```sh
-nix flake update
+nix run nixpkgs#nix-update -- --flake signoz-mcp-server
+nix run nixpkgs#nix-update -- --flake sts2-mod-uploader
 ```
 
-The package definitions are in `pkgs/`. The source code for each tool is
-maintained in its upstream repository; see `flake.nix` for the pinned source
-references.
+The package definitions are in `pkgs/`. `nix-update` reads each package's
+version and source from its definition and updates the Go vendor hash or .NET
+NuGet dependency hashes as needed. Review the resulting changes before
+committing them.
 
 ## License
 

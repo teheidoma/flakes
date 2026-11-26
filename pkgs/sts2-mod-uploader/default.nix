@@ -1,17 +1,20 @@
 {
-  lib,
   buildDotnetModule,
   unzip,
   dotnetCorePackages,
-  src,
-  version,
-  hash,
-  pkgs,
+  fetchFromGitHub,
 }:
 
-buildDotnetModule {
+buildDotnetModule rec {
   pname = "sts2-mod-uploader";
-  inherit version src;
+  version = "0.2.0";
+
+  src = fetchFromGitHub {
+    owner = "megacrit";
+    repo = "sts2-mod-uploader";
+    rev = "v${version}";
+    hash = "sha256-ROEKhg4jXbDuxzGUCbQs/3e2SBCZBJolsU7Y5FsCU0s=";
+  };
 
   postPatch = ''
     substituteInPlace ModUploader.csproj --replace-fail 'net8.0' 'net9.0'

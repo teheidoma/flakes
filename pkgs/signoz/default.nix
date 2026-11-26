@@ -1,16 +1,21 @@
 {
   lib,
   buildGoModule,
-  src,
-  version,
-  hash,
+  fetchFromGitHub,
 }:
 
-buildGoModule {
+buildGoModule rec {
   pname = "signoz-mcp-server";
-  inherit version src;
+  version = "1.0.0";
 
-  vendorHash = hash;
+  src = fetchFromGitHub {
+    owner = "SigNoz";
+    repo = "signoz-mcp-server";
+    rev = "v${version}";
+    hash = "sha256-DHRivbMR8lPlkFRgrkPGklhlSJNRZ+bNzKfyhgSJbjA=";
+  };
+
+  vendorHash = "sha256-EH8vRSGSyNLyXQWJ4SVDVCURm53rhABPPSfL4SxfL5A=";
 
   subPackages = [ "cmd/server" ];
   ldflags = [
